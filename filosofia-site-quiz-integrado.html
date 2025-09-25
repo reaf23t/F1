@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo de Filosofia: Ignorância, Dúvida e Verdade</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .nav-tab {
+            padding: 12px 25px;
+            margin: 5px;
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+        }
+        .nav-tab.active {
+            background-color: #3498db;
+            color: white;
+        }
+        .content-section {
+            display: none;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+        .content-section.active {
+            display: block;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        h3 {
+            color: #3498db;
+            margin: 20px 0 12px;
+        }
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .example-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        #quiz-btn {
+            background-color: #2ecc71;
+        }
+        #quiz-btn:hover {
+            background-color: #27ae60;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #3498db;
+        }
+        .question p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .options label {
+            display: block;
+            margin: 12px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            background-color: #e8f4fc;
+            border-color: #3498db;
+        }
+        input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+            background-color: #f8f9fa;
+            border: 2px solid #3498db;
+        }
+        .score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid #28a745;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid #dc3545;
+        }
+        .quiz-instructions {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            button {
+                width: 100%;
+            }
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .nav-tab {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Filosofia: Ignorância, Dúvida e Verdade</h1>
+            <p class="description">Conteúdo completo para a prova bimestral - Estudo direto e objetivo</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('ignorancia')">Ignorância</div>
+            <div class="nav-tab" onclick="showSection('duvida')">Dúvida</div>
+            <div class="nav-tab" onclick="showSection('verdade')">Verdade</div>
+            <div class="nav-tab" onclick="showSection('erro-mentira')">Erro e Mentira</div>
+            <div class="nav-tab" onclick="showSection('quiz')">Quiz Final</div>
+        </div>
+        
+        <!-- Seção 1: Ignorância -->
+        <div class="content-section active" id="ignorancia">
+            <h2>O que é Ignorância?</h2>
+            
+            <h3>Definição Filosófica</h3>
+            <p>A <span class="highlight">ignorância</span> é o estado de não saber algo, mas vai além da simples falta de conhecimento. Na filosofia, a ignorância também inclui a <span class="highlight">falta de consciência sobre essa falta de saber</span>.</p>
+            
+            <div class="example-box">
+                <p><strong>Exemplo:</strong> Uma pessoa que acredita que a Terra é plana, mas nunca questionou essa crença, está em estado de ignorância. Ela não sabe que não sabe.</p>
+            </div>
+            
+            <h3>Características da Ignorância</h3>
+            <ul>
+                <li><strong>Inconsciência:</strong> A pessoa não percebe que falta conhecimento</li>
+                <li><strong>Manutenção por crenças:</strong> A ignorância se mantém enquanto nossas crenças parecem funcionar</li>
+                <li><strong>Impedimento à busca:</strong> Pode impedir a busca pela verdade</li>
+            </ul>
+            
+            <h3>Como a Ignorância se Mantém</h3>
+            <p>Enquanto nossas crenças e opiniões parecem eficazes e não temos motivos para duvidar delas, permanecemos em estado de ignorância.</p>
+            
+            <div class="buttons">
+                <button onclick="showSection('duvida')">Próximo: Dúvida →</button>
+            </div>
+        </div>
+        
+        <!-- Seção 2: Dúvida -->
+        <div class="content-section" id="duvida">
+            <h2>A Dúvida como Caminho para a Verdade</h2>
+            
+            <h3>O Papel da Dúvida</h3>
+            <p>A <span class="highlight">dúvida</span> é o que rompe o estado de ignorância. Quando começamos a duvidar, percebemos que há falhas em nossas crenças.</p>
+            
+            <div class="example-box">
+                <p><strong>Exemplo de Descartes:</strong> Ele usou a <span class="highlight">dúvida metódica</span> - duvidar de tudo que era possível duvidar - para chegar à única certeza inabalável: <em>"Penso, logo existo"</em> (Cogito, ergo sum).</p>
+            </div>
+            
+            <h3>Por que a Dúvida é Importante?</h3>
+            <ol>
+                <li><strong>Quebra a ignorância:</strong> Nos faz perceber que não sabemos tudo</li>
+                <li><strong>Estimula a busca:</strong> A insegurança gerada pela dúvida nos motiva a buscar a verdade</li>
+                <li><strong>Evita aceitação cega:</strong> Impede que aceitemos informações falsas sem questionar</li>
+            </ol>
+            
+            <h3>O Processo da Dúvida</h3>
+            <p>Duvidar → Perceber a ignorância → Buscar conhecimento → Encontrar a verdade</p>
+            
+            <div class="buttons">
+                <button onclick="showSection('ignorancia')">← Anterior: Ignorância</button>
+                <button onclick="showSection('verdade')">Próximo: Verdade →</button>
+            </div>
+        </div>
+        
+        <!-- Seção 3: Verdade -->
+        <div class="content-section" id="verdade">
+            <h2>O que é Verdade? As Três Concepções</h2>
+            
+            <h3>1. Concepção Grega (Alétheia)</h3>
+            <p>Para os gregos (Sócrates, Platão, Aristóteles), a verdade é <span class="highlight">Alétheia</span> - aquilo que não está escondido, que se manifesta.</p>
+            <ul>
+                <li>Verdade = essência real por trás das aparências</li>
+                <li>Oposto do falso (aquilo que não é como parece)</li>
+                <li>Universal - igual para todos</li>
+                <li>Alcançada pela razão, não pelos sentidos</li>
+            </ul>
+            
+            <div class="example-box">
+                <p><strong>Exemplo:</strong> Para Platão, as sombras na caverna são aparências; a verdade está fora da caverna, no mundo das ideias.</p>
+            </div>
+            
+            <h3>2. Concepção Latina (Veritas)</h3>
+            <p>Para os romanos, a verdade está relacionada à <span class="highlight">linguagem e ao relato fiel</span>.</p>
+            <ul>
+                <li>Verdade = precisão na descrição dos fatos</li>
+                <li>Baseada no testemunho e narrativa verdadeira</li>
+                <li>Foco na correspondência entre o que se diz e o que acontece</li>
+            </ul>
+            
+            <h3>3. Concepção Hebraica (Emunah)</h3>
+            <p>Na tradição hebraica, a verdade está ligada à <span class="highlight">fidelidade e confiança</span>.</p>
+            <ul>
+                <li>Verdade = revelação divina, promessa cumprida</li>
+                <li>Relacionada à fé e à confiança em Deus</li>
+                <li>Ênfase na fidelidade à aliança</li>
+            </ul>
+            
+            <div class="buttons">
+                <button onclick="showSection('duvida')">← Anterior: Dúvida</button>
+                <button onclick="showSection('erro-mentira')">Próximo: Erro e Mentira →</button>
+            </div>
+        </div>
+        
+        <!-- Seção 4: Erro e Mentira -->
+        <div class="content-section" id="erro-mentira">
+            <h2>O que Impede o Acesso à Verdade?</h2>
+            
+            <h3>Erro vs. Mentira</h3>
+            <p>É importante diferenciar estas duas barreiras à verdade:</p>
+            
+            <div class="example-box">
+                <p><strong>ERRO:</strong> Acontece quando não conhecemos a essência de algo. É <span class="highlight">involuntário</span> - a pessoa acredita estar certa, mas está enganada.</p>
+            </div>
+            
+            <div class="example-box">
+                <p><strong>MENTIRA:</strong> Ocorre quando emitimos uma ideia errada <span class="highlight">intencionalmente</span>. Diferente do erro, a mentira é uma escolha consciente.</p>
+            </div>
+            
+            <h3>Comparação Direta</h3>
+            <ul>
+                <li><strong>Erro:</strong> Involuntário → engano → falta de conhecimento</li>
+                <li><strong>Mentira:</strong> Intencional → falsidade → desejo de enganar</li>
+            </ul>
+            
+            <h3>Como Superar Estas Barreiras</h3>
+            <ol>
+                <li>Reconhecer a possibilidade de estar errado</li>
+                <li>Questionar nossas próprias crenças</li>
+                <li>Buscar evidências e diferentes perspectivas</li>
+                <li>Valorizar a honestidade intelectual</li>
+            </ol>
+            
+            <div class="buttons">
+                <button onclick="showSection('verdade')">← Anterior: Verdade</button>
+                <button id="quiz-btn" onclick="showSection('quiz')">Fazer Quiz Final</button>
+            </div>
+        </div>
+        
+        <!-- Seção 5: Quiz -->
+        <div class="content-section" id="quiz">
+            <h2>Quiz Final: Teste Seu Conhecimento</h2>
+            <div class="quiz-instructions">
+                <p>Responda as 15 questões abaixo para verificar se você está preparado para a prova!</p>
+            </div>
+            
+            <form id="quiz-form">
+                <div class="question">
+                    <p>1. O que é a ignorância na perspectiva filosófica?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> Apenas falta de conhecimento</label>
+                        <label><input type="radio" name="q1" value="b"> Falta de conhecimento + consciência dessa falta</label>
+                        <label><input type="radio" name="q1" value="c"> Falta de conhecimento + falta de consciência dessa falta</label>
+                        <label><input type="radio" name="q1" value="d"> Excesso de confiança nas próprias opiniões</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) Falta de conhecimento + falta de consciência dessa falta - A ignorância filosófica inclui não perceber que não se sabe.</div>
+                </div>
+                
+                <div class="question">
+                    <p>2. Como a ignorância se mantém, segundo as anotações de aula?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> Através do estudo constante</label>
+                        <label><input type="radio" name="q2" value="b"> Enquanto nossas crenças parecem eficazes e não temos motivo para duvidar</label>
+                        <label><input type="radio" name="q2" value="c"> Pela aceitação de todas as informações recebidas</label>
+                        <label><input type="radio" name="q2" value="d"> Através do isolamento social</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Enquanto nossas crenças parecem eficazes e não temos motivo para duvidar - A ignorância persiste enquanto não questionamos nossas certezas.</div>
+                </div>
+                
+                <div class="question">
+                    <p>3. Qual é o papel da dúvida no processo de busca pela verdade?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> A dúvida é um obstáculo que deve ser evitado</label>
+                        <label><input type="radio" name="q3" value="b"> A dúvida rompe com a ignorância e inicia a busca pela verdade</label>
+                        <label><input type="radio" name="q3" value="c"> A dúvida só é útil em contextos científicos</label>
+                        <label><input type="radio" name="q3" value="d"> A dúvida leva ao ceticismo absoluto</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) A dúvida rompe com a ignorância e inicia a busca pela verdade - A dúvida é o ponto de partida para superar a ignorância.</div>
+                </div>
+                
+                <div class="question">
+                    <p>4. O que é a "dúvida metódica" de Descartes?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> Duvidar apenas do que os sentidos percebem</label>
+                        <label><input type="radio" name="q4" value="b"> Duvidar de tudo que é possível duvidar para encontrar certezas</label>
+                        <label><input type="radio" name="q4" value="c"> Um método para evitar cometer erros</label>
+                        <label><input type="radio" name="q4" value="d"> Duvidar apenas das opiniões alheias</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Duvidar de tudo que é possível duvidar para encontrar certezas - Descartes usou a dúvida radical como método.</div>
+                </div>
+                
+                <div class="question">
+                    <p>5. Qual foi a certeza fundamental que Descartes encontrou através da dúvida?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> "Deus existe"</label>
+                        <label><input type="radio" name="q5" value="b"> "O mundo é real"</label>
+                        <label><input type="radio" name="q5" value="c"> "Penso, logo existo" (Cogito, ergo sum)</label>
+                        <label><input type="radio" name="q5" value="d"> "Os sentidos não enganam"</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) "Penso, logo existo" (Cogito, ergo sum) - Esta foi a única certeza que resistiu à dúvida radical.</div>
+                </div>
+                
+                <div class="question">
+                    <p>6. O que significa "Alétheia" na concepção grega de verdade?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> Relato fiel dos fatos</label>
+                        <label><input type="radio" name="q6" value="b"> Revelação divina</label>
+                        <label><input type="radio" name="q6" value="c"> Aquilo que não está escondido, que se manifesta</label>
+                        <label><input type="radio" name="q6" value="d"> Correspondência entre pensamento e realidade</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) Aquilo que não está escondido, que se manifesta - Alétheia significa "desvelamento" na filosofia grega.</div>
+                </div>
+                
+                <div class="question">
+                    <p>7. Qual é a característica principal da verdade na concepção latina?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> Está baseada na revelação divina</label>
+                        <label><input type="radio" name="q7" value="b"> É universal e acessível pela razão</label>
+                        <label><input type="radio" name="q7" value="c"> Está relacionada à precisão na linguagem e relato dos fatos</label>
+                        <label><input type="radio" name="q7" value="d"> É sempre relativa ao contexto cultural</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) Está relacionada à precisão na linguagem e relato dos fatos - A verdade latina (Veritas) enfatiza a correção do relato.</div>
+                </div>
+                
+                <div class="question">
+                    <p>8. O que caracteriza a concepção hebraica de verdade?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> Ênfase na correspondência entre ideia e realidade</label>
+                        <label><input type="radio" name="q8" value="b"> Base na razão e evidência empírica</label>
+                        <label><input type="radio" name="q8" value="c"> Relação com fidelidade, confiança e revelação divina</label>
+                        <label><input type="radio" name="q8" value="d"> Foco na precisão linguística</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) Relação com fidelidade, confiança e revelação divina - A verdade hebraica (Emunah) está ligada à fé.</div>
+                </div>
+                
+                <div class="question">
+                    <p>9. Para a filosofia grega clássica, como se alcança a verdade?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> Através da fé e revelação divina</label>
+                        <label><input type="radio" name="q9" value="b"> Pela razão, libertando-se das aparências e opiniões</label>
+                        <label><input type="radio" name="q9" value="c"> Por meio de experimentos científicos</label>
+                        <label><input type="radio" name="q9" value="d"> Através do consenso social</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Pela razão, libertando-se das aparências e opiniões - Os gregos valorizavam a razão para alcançar a verdade.</div>
+                </div>
+                
+                <div class="question">
+                    <p>10. Qual a diferença entre erro e mentira segundo as anotações?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> O erro é mais grave que a mentira</label>
+                        <label><input type="radio" name="q10" value="b"> A mentira é involuntária, o erro é intencional</label>
+                        <label><input type="radio" name="q10" value="c"> O erro é involuntário, a mentira é intencional</label>
+                        <label><input type="radio" name="q10" value="d"> Não há diferença significativa</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: c) O erro é involuntário, a mentira é intencional - Esta é a diferença fundamental.</div>
+                </div>
+                
+                <div class="question">
+                    <p>11. O que é necessário para obter a verdade segundo a concepção grega?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> Aceitar as opiniões da maioria</label>
+                        <label><input type="radio" name="q11" value="b"> Libertar-se das aparências e ilusões dos sentidos</label>
+                        <label><input type="radio" name="q11" value="c"> Seguir as tradições culturais</label>
+                        <label><input type="radio" name="q11" value="d"> Confiar apenas na autoridade religiosa</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Libertar-se das aparências e ilusões dos sentidos - Para os gregos, a verdade está na essência.</div>
+                </div>
+                
+                <div class="question">
+                    <p>12. Como a concepção grega de verdade se opõe ao falso?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> O falso é aquilo que não é como parece</label>
+                        <label><input type="radio" name="q12" value="b"> O falso é sempre uma mentira intencional</label>
+                        <label><input type="radio" name="q12" value="c"> Falso e verdadeiro são relativos</label>
+                        <label><input type="radio" name="q12" value="d"> Não há oposição clara entre verdadeiro e falso</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: a) O falso é aquilo que não é como parece - Para os gregos, o falso é a aparência que esconde a essência.</div>
+                </div>
+                
+                <div class="question">
+                    <p>13. Qual é a característica da verdade na perspectiva grega?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> É sempre relativa ao indivíduo</label>
+                        <label><input type="radio" name="q13" value="b"> É universal, igual para todos</label>
+                        <label><input type="radio" name="q13" value="c"> Depende do contexto cultural</label>
+                        <label><input type="radio" name="q13" value="d"> É inatingível pelo ser humano</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) É universal, igual para todos - A verdade grega é objetiva e universal.</div>
+                </div>
+                
+                <div class="question">
+                    <p>14. O que é o "erro" segundo as anotações de aula?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> Uma mentira contada com má intenção</label>
+                        <label><input type="radio" name="q14" value="b"> Um engano que ocorre quando desconhecemos a essência do ser</label>
+                        <label><input type="radio" name="q14" value="c"> Uma opinião diferente da maioria</label>
+                        <label><input type="radio" name="q14" value="d"> Uma verdade ainda não comprovada</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Um engano que ocorre quando desconhecemos a essência do ser - O erro é involuntário.</div>
+                </div>
+                
+                <div class="question">
+                    <p>15. O que é a "mentira" segundo as anotações de aula?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> Um erro cometido sem intenção</label>
+                        <label><input type="radio" name="q15" value="b"> Uma afirmação emitida de propósito com ideia errada sobre algo</label>
+                        <label><input type="radio" name="q15" value="c"> Uma opinião diferente da verdade estabelecida</label>
+                        <label><input type="radio" name="q15" value="d"> Uma verdade que ainda não foi comprovada</label>
+                    </div>
+                    <div class="correct-answer" style="display: none;">Resposta correta: b) Uma afirmação emitida de propósito com ideia errada sobre algo - A mentira é intencional.</div>
+                </div>
+            </form>
+            
+            <div class="buttons">
+                <button onclick="checkQuiz()">Verificar Respostas</button>
+                <button onclick="showSection('erro-mentira')">← Voltar ao Estudo</button>
+            </div>
+            
+            <div class="result" id="quiz-result">
+                <div class="score" id="quiz-score"></div>
+                <div id="quiz-answers"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Respostas corretas do quiz
+        const quizAnswers = {
+            q1: 'c', q2: 'b', q3: 'b', q4: 'b', q5: 'c',
+            q6: 'c', q7: 'c', q8: 'c', q9: 'b', q10: 'c',
+            q11: 'b', q12: 'a', q13: 'b', q14: 'b', q15: 'b'
+        };
+        
+        // Função para mostrar seções
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar a seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Atualizar a navegação
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Ativar a aba correspondente
+            const activeTab = Array.from(document.querySelectorAll('.nav-tab')).find(tab => 
+                tab.getAttribute('onclick').includes(sectionId)
+            );
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Função para verificar o quiz
+        function checkQuiz() {
+            let score = 0;
+            const totalQuestions = Object.keys(quizAnswers).length;
+            const resultDiv = document.getElementById('quiz-result');
+            const scoreDiv = document.getElementById('quiz-score');
+            const answersDiv = document.getElementById('quiz-answers');
+            
+            answersDiv.innerHTML = '';
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                const correctAnswer = quizAnswers[`q${i}`];
+                const questionDiv = document.querySelector(`input[name="q${i}"]`).closest('.question');
+                const correctAnswerDiv = questionDiv.querySelector('.correct-answer');
+                
+                // Mostrar todas as respostas corretas
+                correctAnswerDiv.style.display = 'block';
+                
+                if (selectedOption && selectedOption.value === correctAnswer) {
+                    score++;
+                    correctAnswerDiv.className = 'correct';
+                } else {
+                    correctAnswerDiv.className = 'incorrect';
+                }
+            }
+            
+            const percentage = (score / totalQuestions) * 100;
+            scoreDiv.textContent = `Você acertou ${score} de ${totalQuestions} questões (${percentage.toFixed(1)}%)`;
+            
+            if (percentage >= 80) {
+                scoreDiv.style.color = '#28a745';
+                scoreDiv.innerHTML += '<br><strong>Parabéns! Você está preparado para a prova!</strong>';
+            } else if (percentage >= 60) {
+                scoreDiv.style.color = '#ffc107';
+                scoreDiv.innerHTML += '<br><strong>Bom, mas revise os conteúdos que errou!</strong>';
+            } else {
+                scoreDiv.style.color = '#dc3545';
+                scoreDiv.innerHTML += '<br><strong>Estude mais um pouco antes da prova!</strong>';
+            }
+            
+            resultDiv.style.display = 'block';
+            
+            // Scroll to results
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Adicionar feedback imediato às questões do quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizInputs = document.querySelectorAll('#quiz input[type="radio"]');
+            
+            quizInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const questionName = this.name;
+                    const selectedValue = this.value;
+                    const correctAnswer = quizAnswers[questionName];
+                    
+                    // Encontrar a div da questão
+                    const questionDiv = this.closest('.question');
+                    const correctAnswerDiv = questionDiv.querySelector('.correct-answer');
+                    
+                    // Mostrar feedback imediato
+                    if (selectedValue === correctAnswer) {
+                        correctAnswerDiv.className = 'correct';
+                        correctAnswerDiv.style.display = 'block';
+                    } else {
+                        correctAnswerDiv.className = 'incorrect';
+                        correctAnswerDiv.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
